@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Days - Partage l'amour</title>
+
+    <meta http-equiv="Cache-Control" content="max-age=31536000">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="images.png">
+</head>
+<body class="bg-gradient-to-b from-pink-50 to-red-50">
+    <!-- Écran de bienvenue -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-content">
+            <div id="step1" class="step">
+                <div class="flex justify-center mb-6">
+                    <i class="fas fa-heart text-5xl text-pink-500"></i>
+                </div>
+                <h1 class="heading-font text-3xl md:text-4xl text-pink-600 mb-4">🌹 Les cœurs s’emballent…<i class="fas fa-heart text-5xl text-red-500 heartbeat"></i></h1>
+                <h1 class="heading-font text-3xl md:text-4xl text-pink-600 mb-4">La Saint-Valentin est là💘</h1>
+                <p class="text-gray-700 mb-8">✨ Écrivez, et laissez son cœur battre à la chamade pour vous ❤️</p>
+                <h2 class="text-2xl font-bold text-gray-800 mb-8">💕 Quelqu’un fait battre votre cœur ?</h2>
+                <p class="text-red-500 mb-8 text-3xl heading-font">Osez cliquer sur NON 😏😒 </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button id="yesBtn" class="bg-gradient-to-r from-pink-500 to-red-500 text-white text-lg px-4 py-4 rounded-full font-medium hover:shadow-xl transition-all hover:scale-105 heartbeat">
+                        <i class="fas fa-heart mr-2"></i> OUUUUIIII !!!
+                    </button>
+                    <button id="noBtn" class="escape-button bg-gray-200  text-gray-700 text-lg px-8 py-4 rounded-full font-medium hover:bg-gray-300 transition-all">
+                        <i class="fas fa-times mr-2"></i> Non...😅
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-6">💌 Vivez l’amour… laissez vos mots caresser son cœur</p>
+            </div>
+            
+            <div id="step2" class="step hidden">
+                <div class="flex justify-center mb-6">
+                    <i class="fas fa-heart text-5xl text-pink-500"></i>
+                    <i class="fas fa-heart text-5xl text-red-500 ml-2"></i>
+                </div>
+                <h1 class="heading-font text-3xl md:text-4xl text-pink-600 mb-4">Parfait ! 🎉</h1>
+                <p class="text-gray-700 mb-6">Pour personnaliser votre message, comment vous appelez-vous ? ✨</p>
+                
+                <div class="love-name-input">
+                    <input type="text" id="userName" placeholder="Votre prénom" 
+                           class="w-full px-4 py-3 border-2 border-pink-300 rounded-full focus:outline-none focus:border-pink-500 mb-6 text-center">
+                    <button id="continueBtn" class="bg-gradient-to-r from-pink-500 to-red-500 text-white text-lg px-8 py-3 rounded-full font-medium hover:shadow-xl transition-all hover:scale-105 w-full">
+                        Créer mon message d'amour 💝 <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <p class="text-sm text-gray-500 mt-4">(Votre nom sera utilisé pour signer votre message) ✍️</p>
+            </div>
+        </div>
+    </div>
+
+   
+
+    <!-- Page de visualisation du message (cachée par défaut) -->
+    <div id="messageViewPage" class="message-view-page hidden">
+        <div class="message-container">
+            <div class="text-center mb-8">
+                <div class="flex justify-center mb-6">
+                    <i class="fas fa-heart text-4xl text-pink-500 mr-2"></i>
+                    <i class="fas fa-heart text-4xl text-red-500"></i>
+                </div>
+                <h1 class="heading-font text-4xl text-pink-600 mb-2">Message d'Amour 💌</h1>
+                <p class="text-gray-600">Quelqu'un pense à vous ! 💝</p>
+            </div>
+            
+            <div class="mb-8">
+                <div class="bg-pink-50 rounded-xl p-4 mb-6">
+                    <div class="flex items-center">
+                        <i class="fas fa-user-circle text-2xl text-pink-500 mr-3"></i>
+                        <div>
+                            <p class="font-bold text-gray-800">De : <span id="viewSenderName">[Nom de l'expéditeur]</span> ❤️</p>
+                            <p class="text-gray-600 text-sm">Pour : <span id="viewRecipientName">[Votre nom]</span> 💘</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="message-preview mb-6">
+                    <div class="text-center">
+                        <p id="viewMessage" class="text-gray-800 text-lg italic leading-relaxed mb-6">
+                            Votre message spécial apparaîtra ici...
+                        </p>
+                        <div class="border-t border-pink-200 pt-4">
+                            <p class="text-gray-700">
+                                Avec tout mon amour,<br>
+                                <span class="font-bold text-pink-600" id="viewSignature">[Expéditeur]</span>
+                            </p>
+                            <p class="text-sm text-gray-500 mt-2">💘 Saint-Valentin 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">Envoyez aussi ce message à quelqu'un de spécial ! 💝</h3>
+                <p class="text-gray-600 mb-6">Partagez l'amour en envoyant ce message à votre Valentin(e)</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+                    <!-- WhatsApp -->
+                    <a id="viewWhatsappBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-all">
+                        <i class="fab fa-whatsapp text-3xl text-green-500 mb-2"></i>
+                        <span class="font-medium text-gray-800 text-sm">WhatsApp</span>
+                    </a>
+                    
+                    <!-- Messenger -->
+                    <a id="viewMessengerBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-4 bg-blue-50 rounded-xl hover:bg-blue-100 transition-all">
+                        <i class="fab fa-facebook-messenger text-3xl text-blue-500 mb-2"></i>
+                        <span class="font-medium text-gray-800 text-sm">Messenger</span>
+                    </a>
+                    
+                    <!-- Snapchat -->
+                    <a id="viewSnapchatBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-4 bg-yellow-50 rounded-xl hover:bg-yellow-100 transition-all">
+                        <i class="fab fa-snapchat text-3xl text-yellow-500 mb-2"></i>
+                        <span class="font-medium text-gray-800 text-sm">Snapchat</span>
+                    </a>
+                    
+                    <!-- Email -->
+                    <a id="viewEmailBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-4 bg-red-50 rounded-xl hover:bg-red-100 transition-all">
+                        <i class="fas fa-envelope text-3xl text-red-500 mb-2"></i>
+                        <span class="font-medium text-gray-800 text-sm">Email</span>
+                    </a>
+                </div>
+                
+                <!-- NOUVEAU BOUTON "PARTAGER À MON TOUR" -->
+                <div class="mb-4">
+                    <button id="shareToNewPersonBtn" class="send-to-others-btn text-white text-lg px-8 py-3 rounded-full font-medium hover:shadow-xl transition-all w-full">
+                        <i class="fas fa-share-alt mr-2"></i> Créer votre propre message ✨
+                    </button>
+                    <p class="text-sm text-gray-500 mt-2">Cliquez ici pour créer votre propre message à partager</p>
+                </div>
+                
+                <div class="mb-6">
+                    <p class="text-gray-600 mb-2">Ou copiez ce lien pour le partager :</p>
+                    <div class="flex">
+                        <input type="text" id="viewMessageLink" readonly 
+                               class="w-full px-4 py-3 border-2 border-gray-200 rounded-l-xl focus:outline-none bg-gray-50">
+                        <button id="viewCopyLinkBtn" class="copy-link bg-gradient-to-r from-pink-500 to-red-500 text-white px-4 rounded-r-xl font-medium hover:opacity-90 transition">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <button id="createYourOwnBtn" class="send-to-others-btn text-white text-lg px-8 py-3 rounded-full font-medium hover:shadow-xl transition-all w-full mb-4">
+                    <i class="fas fa-heart mr-2"></i> Partager à mon tour ✨
+                </button>
+                
+                <p class="text-sm text-gray-500">Partagez l'amour cette Saint-Valentin ! 💕</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application principale (cachée au début) -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm transition-all">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center">
+                        <i class="fas fa-heart text-pink-500 text-2xl mr-2"></i>
+                        <h1 class="heading-font text-2xl md:text-3xl text-pink-600 font-bold">Messages d'Amour 💌</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button id="resetBtn" class="text-gray-700 hover:text-pink-500 transition hidden md:inline">
+                            <i class="fas fa-redo mr-1"></i> Recommencer
+                        </button>
+                        <div class="text-sm text-gray-500 hidden md:block">
+                            <i class="fas fa-user mr-1"></i> <span id="currentUserName"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section principale -->
+        <main class="container mx-auto px-4 py-8">
+            <!-- Étape 1: Choix du type de message -->
+            <section id="stepMessageType" class="mb-12 slide-in">
+                <div class="text-center mb-10">
+                    <h2 class="heading-font text-4xl md:text-5xl text-pink-600 mb-4">Choisissez votre style de message ✨</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Sélectionnez le type de message qui correspond le mieux à vos sentiments. Vous pourrez ensuite le personnaliser. 💖</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                    
+                    <!-- Message Romantique -->
+                    <div class="message-card flex flex-col justify-between h-full min-h-[280px] md:min-h-[320px] lg:min-h-[380px] p-4 md:p-6 rounded-2xl shadow-lg romantic" data-type="romantic">
+                        <div class="flex items-start mb-4">
+                            <div class="w-12 h-12 bg-inherit text-2xl rounded-full flex items-center justify-center mr-2">
+                                <i class="fas fa-heart text-xl text-pink-500"></i>  
+                            </div>
+                            <div>
+                                <h3 class="text-2xl heading-font font-bold text-white  mb-1">Romantique Passionné 💘</h3>
+                              
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-4 mt-5">"Quand tu es là, tout devient plus lent, plus profond, plus intense. J’aime la façon dont ton sourire s’installe dans mes pensées sans demander la permission. Et dans ce calme brûlant que tu crées, je trouve enfin un lieu où mon cœur peut reposer et vibrer à la fois.Et chaque fois que je pense à toi, c’est mon âme entière qui se penche vers la tienne"
+                            
+                            
+                            </p>
+                        <div class="text-pink-500 text-sm">
+                            <i class="fas fa-fire mr-1"></i> Passion • <i class="fas fa-gem mr-1 ml-2"></i> Élégant
+                        </div>
+                    </div>
+            
+
+                    <!-- Message Doux  -->
+                    <div class="message-card flex flex-col justify-between h-full min-h-[280px] md:min-h-[320px] lg:min-h-[380px] p-4 md:p-6 rounded-2xl shadow-lg doux" data-type="sweet">
+                        <div class="flex items-start mb-4">
+                            <div class="w-12 h-12 bg-inherit text-2xl rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-kiss-wink-heart text-xl text-red-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl heading-font font-bold text-white  mb-1">Doux et Tendre 🥰</h3>
+                              
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-4 mt-5">"Je veux t’aimer doucement, comme on effleure quelque chose de fragile et précieux. Ta voix est une mélodie calme qui apaise mes pensées les plus agitées. Avec toi, même le silence devient une présence rassurante.Et sans le savoir, tu rends tout autour de toi plus paisible."
+                            </p>
+                        <div class="text-red-500 text-sm">
+                            <i class="fas fa-feather mr-1"></i> Doux • <i class="fas fa-sun mr-1 ml-2"></i> Réconfortant
+                        </div>
+                    </div>
+
+
+                    <!-- Message Poétique-->
+                    <div class="message-card flex flex-col justify-between h-full min-h-[280px] md:min-h-[320px] lg:min-h-[380px] p-4 md:p-6 rounded-2xl shadow-lg poetic" data-type="poetic">
+                        <div class="flex items-start mb-4">
+                            <div class="w-12 h-12 bg-inherit text-2xl rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-feather-alt text-xl text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl heading-font font-bold text-white  mb-1">Poétique et Lyrique 🌙</h3>
+                              
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-4 mt-5">"Ton regard est une mer calme où mon âme aime se perdre. Chaque battement de mon cœur écrit ton nom sur les rivages de mes pensées. Et même quand tu es loin, je te sens encore vibrer en moi comme une douce musique.Je t’aime comme la nuit aime les étoiles, sans les posséder, mais sans jamais les oublier. Tu es cette lumière discrète qui éclaire mes ombres les plus silencieuses."
+                            </p>
+                        <div class="text-purple-500 text-sm">
+                            <i class="fas fa-pen-fancy mr-1"></i> Poétique • <i class="fas fa-star mr-1 ml-2"></i> Émouvant
+                        </div>
+                    </div>
+
+
+
+                    <!-- Message Humoristique -->
+                    <div class="message-card flex flex-col justify-between h-full min-h-[280px] md:min-h-[320px] lg:min-h-[380px] p-4 md:p-6 rounded-2xl shadow-lg humor" data-type="humorous">
+                        <div class="flex items-start mb-4">
+                            <div class="w-12 h-12 bg-inherit text-2xl rounded-full flex items-center justify-center mr-4">
+                               <i class="fas fa-laugh-beam text-xl text-yellow-500"></i> 
+                            </div>
+                            <div>
+                                <h3 class="text-2xl heading-font font-bold text-white  mb-1">Humoristique et Léger 😄</h3>
+                              
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-4 mt-5">"Je ne savais pas que quelqu’un pouvait être à la fois aussi doux et aussi troublant. Mon cœur hésite entre rester calme et battre plus fort. Finalement, il choisit toujours toi.Tu devrais être illégale : tu rends accro. "</p>
+                        <div class="text-yellow-500 text-sm">
+                            <i class="fas fa-laugh mr-1"></i> Drôle • <i class="fas fa-smile mr-1 ml-2"></i> Léger
+                        </div>
+                    </div>
+
+                    <!-- Message Passionné -->
+                    <div class="message-card flex flex-col justify-between h-full min-h-[280px] md:min-h-[320px] lg:min-h-[380px] p-4 md:p-6 rounded-2xl shadow-lg passion" data-type="passionate">
+                        <div class="flex items-start mb-4">
+                            <div class="w-12 h-12 bg-inherit text-2xl rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-fire text-xl text-red-500"></i>  
+                            </div>
+                            <div>
+                                <h3 class="text-2xl heading-font font-bold text-white  mb-1">Passionné et Intense 🔥 </h3>
+                              
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-4 mt-5">"Il y a des endroits en toi que mon cœur reconnaît sans jamais les avoir touchés. Je brûle lentement… et tu es la seule raison pour laquelle je ne veux pas m’éteindre. Tu es mon obsession la plus douce, ma passion la plus folle. Et mon cœur, docile, s’y abandonne doucement."
+                            </p>
+                        <div class="text-red-500 text-sm">
+                            <i class="fas fa-fire-alt mr-1"></i> Intense • <i class="fas fa-heartbeat mr-1 ml-2"></i> Passionné
+                        </div>
+                    </div>
+
+
+                    <!-- Message Simple et Sincère -->
+                    <div class="message-card flex flex-col justify-between h-full min-h-[280px] md:min-h-[320px] lg:min-h-[380px] p-4 md:p-6 rounded-2xl shadow-lg sincere" data-type="sincere">
+                        <div class="flex items-start mb-4">
+                            <div class="w-12 h-12 bg-inherit text-2xl rounded-full flex items-center justify-center mr-4">
+                              <i class="fas fa-hand-holding-heart text-xl text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl heading-font font-bold text-white  mb-1">Simple et Sincère 🤗</h3>
+                              
+                            </div>
+                        </div>
+                        <p class="text-gray-300 italic mb-4 mt-5">"
+                           Il y a dans ta présence une douceur qui apaise mes tempêtes. Tes mots me touchent sans me blesser, comme une caresse invisible. Je pourrais rester là, simplement, à t’aimer en silence. Ton sourire suffit à alléger mes journées les plus lourdes. Et ton existence, à elle seule, rend la mienne plus belle."
+                            </p>
+                        <div class="text-blue-500 text-sm">
+                            <i class="fas fa-heart mr-1"></i> Sincère • <i class="fas fa-check mr-1 ml-2"></i> Authentique
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <div class="text-center mt-10">
+                    <button id="nextStepBtn" class="bg-gradient-to-r from-pink-500 to-red-500 text-white text-lg px-8 py-4 rounded-full font-medium hover:shadow-xl transition-all hover:scale-105 pulse hidden">
+                        Personnaliser mon message ✨ <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Étape 2: Personnalisation du message -->
+            <section id="stepCustomize" class="mb-12 hidden">
+                <div class="text-center mb-10">
+                    <h2 class="heading-font text-4xl md:text-5xl text-pink-600 mb-4">Personnalisez votre message 💝</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Modifiez le message sélectionné ou écrivez le vôtre. Soyez créatif ! ✍️</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Éditeur de message -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Votre message d'amour 💌</h3>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Le prénom de votre amoureux !!</label>
+                            <input type="text" id="recipientName" placeholder="Le prénom de votre Valentin(e)" 
+                                   class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-pink-500" required autofocus>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Votre message personnalisé ✨</label>
+                            <textarea id="customMessage" rows="8" 
+                                      class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-pink-500 resize-none"
+                                      placeholder="Écrivez votre message d'amour ici..."></textarea>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-sm text-gray-500" id="charCount">0/500 caractères</span>
+                                <button id="useTemplateBtn" class="text-sm text-pink-500 hover:text-pink-600">
+                                    <i class="fas fa-magic mr-1"></i> Utiliser le modèle
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4 mb-6">
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="❤️">❤️</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="💖">💖</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="😍">😍</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="🥰">🥰</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="💘">💘</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="✨">✨</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="🌹">🌹</button>
+                            <button class="emoji-btn px-4 py-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition" data-emoji="💕">💕</button>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button id="backToTypesBtn" class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition">
+                                <i class="fas fa-arrow-left mr-2"></i> Retour
+                            </button>
+                            <button id="previewMessageBtn" class="bg-gradient-to-r from-pink-500 to-red-500 text-white px-8 py-3 rounded-full font-medium hover:shadow-xl transition-all hover:scale-105">
+                                Prévisualiser ✨ <i class="fas fa-eye ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Aperçu du message -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Aperçu de votre message 👀</h3>
+                        
+                        <div class="message-preview">
+                            <div class="text-center">
+                                <i class="fas fa-heart text-4xl text-pink-500 mb-4"></i>
+                                <h4 class="heading-font text-2xl text-pink-600 mb-4" id="previewTitle">Message d'Amour</h4>
+                                
+                                <div class="text-left mb-6">
+                                    <p id="previewRecipient" class="text-gray-700 mb-2">Cher/Chère [Destinataire],</p>
+                                    <p id="previewMessage" class="text-gray-800 text-lg italic leading-relaxed">
+                                        Votre message d'amour apparaîtra ici. Personnalisez-le pour qu'il reflète parfaitement vos sentiments. ❤️
+                                    </p>
+                                </div>
+                                
+                                <div class="border-t border-pink-200 pt-4 mt-4">
+                                    <p id="previewSignature" class="text-gray-700">Avec tout mon amour,<br><span class="font-bold">[Votre nom]</span></p>
+                                    <p class="text-sm text-gray-500 mt-2">💘 Saint-Valentin 2026</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Étape 3: Partage du message -->
+            <section id="stepShare" class="mb-12 hidden">
+                <div class="text-center mb-10">
+                    <h2 class="heading-font text-4xl md:text-5xl text-pink-600 mb-4">Envoyez votre message d'amour 🚀</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Choisissez comment envoyer votre message à votre Valentin(e) ! 💝</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Options de partage -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Envoyer votre message ✉️</h3>
+                        <p class="text-gray-600 mb-8">Votre destinataire recevra un lien vers une belle page affichant votre message et pourra à son tour l'envoyer à quelqu'un d'autre !</p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-8">
+                            <!-- WhatsApp -->
+                            <a id="whatsappBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-6 bg-green-50 rounded-2xl hover:bg-green-100 transition-all">
+                                <i class="fab fa-whatsapp text-4xl text-green-500 mb-3"></i>
+                                <span class="font-medium text-gray-800">WhatsApp</span>
+                                <span class="text-sm text-gray-600 mt-1">Ouvrir WhatsApp</span>
+                            </a>
+                            
+                            <!-- Messenger/Facebook -->
+                            <a id="messengerBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-6 bg-blue-50 rounded-2xl hover:bg-blue-100 transition-all">
+                                <i class="fab fa-facebook-messenger text-4xl text-blue-500 mb-3"></i>
+                                <span class="font-medium text-gray-800">Messenger</span>
+                                <span class="text-sm text-gray-600 mt-1">Ouvrir Messenger</span>
+                            </a>
+                            
+                            <!-- Snapchat -->
+                            <a id="snapchatBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-6 bg-yellow-50 rounded-2xl hover:bg-yellow-100 transition-all">
+                                <i class="fab fa-snapchat text-4xl text-yellow-500 mb-3"></i>
+                                <span class="font-medium text-gray-800">Snapchat</span>
+                                <span class="text-sm text-gray-600 mt-1">Ouvrir Snapchat</span>
+                            </a>
+                            
+                            <!-- Email -->
+                            <a id="emailBtn" href="#" target="_blank" class="share-btn flex flex-col items-center justify-center p-6 bg-red-50 rounded-2xl hover:bg-red-100 transition-all">
+                                <i class="fas fa-envelope text-4xl text-red-500 mb-3"></i>
+                                <span class="font-medium text-gray-800">Email</span>
+                                <span class="text-sm text-gray-600 mt-1">Envoyer par email</span>
+                            </a>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 mb-2">Lien à partager 🔗</label>
+                            <div class="flex">
+                                <input type="text" id="messageLink" readonly 
+                                       class="w-full px-4 py-3 border-2 border-gray-200 rounded-l-xl focus:outline-none bg-gray-50">
+                                <button id="copyLinkBtn" class="copy-link bg-gradient-to-r from-pink-500 to-red-500 text-white px-6 rounded-r-xl font-medium hover:opacity-90 transition">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-2">Copiez ce lien pour le partager sur n'importe quelle application</p>
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button id="backToCustomizeBtn" class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-full hover:bg-gray-50 transition">
+                                <i class="fas fa-arrow-left mr-2"></i> Modifier le message
+                            </button>
+                            <button id="newMessageBtn" class="px-6 py-3 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-full font-medium hover:shadow-xl transition-all">
+                                Nouveau message ✨
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Aperçu final -->
+                    <div class="bg-white p-8 rounded-2xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Votre message est prêt ! 🎉</h3>
+                        
+                        <div class="message-preview mb-8">
+                            <div class="text-center">
+                                <div class="flex justify-center mb-4">
+                                    <i class="fas fa-heart text-3xl text-pink-500 mr-2"></i>
+                                    <i class="fas fa-heart text-3xl text-red-500"></i>
+                                </div>
+                                <h4 class="heading-font text-xl text-pink-600 mb-4">Votre Message d'Amour 💌</h4>
+                                
+                                <div class="text-left">
+                                    <p id="finalRecipient" class="text-gray-700 mb-2 text-sm">Cher/Chère [Destinataire],</p>
+                                    <p id="finalMessage" class="text-gray-800 italic text-sm leading-relaxed">
+                                        Votre message personnalisé apparaîtra ici.
+                                    </p>
+                                </div>
+                                
+                                <div class="border-t border-pink-200 pt-4 mt-4">
+                                    <p id="finalSignature" class="text-gray-700 text-sm">Avec tout mon amour,<br><span class="font-bold">[Votre nom]</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-blue-50 rounded-xl mb-6">
+                            <div class="flex items-start">
+                                <i class="fas fa-share-alt text-xl text-blue-500 mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-800 mb-1">Partage en chaîne 🔗</p>
+                                    <p class="text-gray-600 text-sm">Quand votre destinataire reçoit le message, il voit qui l'a envoyé et peut à son tour l'envoyer à quelqu'un d'autre !</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 bg-pink-50 rounded-xl">
+                            <div class="flex items-start">
+                                <i class="fas fa-lightbulb text-xl text-yellow-500 mr-3 mt-1"></i>
+                                <div>
+                                    <p class="font-medium text-gray-800 mb-1">Conseil romantique 💡</p>
+                                    <p class="text-gray-600 text-sm">Envoyez votre message à un moment inattendu pour surprendre agréablement votre Valentin(e) !</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gradient-to-r from-pink-800 to-red-800 text-white py-8 mt-12">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <div class="flex items-center">
+                            <i class="fas fa-heart text-pink-300 text-2xl mr-2"></i>
+                            <h2 class="heading-font text-2xl">Messages d'Amour 💝</h2>
+                        </div>
+                        <p class="text-pink-200 mt-2">Faites battre les cœurs avec des mots sincères</p>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <p class="text-pink-200 mb-2">© 2026 Messages d'Amour ❤️</p>
+                        <p class="text-pink-200">Partagez l'amour en chaîne ! 🔗</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="behavior.js"> </script>
+</body>
+</html>
